@@ -1,0 +1,57 @@
+{
+  "correct": 9,
+  "total": 10,
+  "constant_noise": 3,
+  "examples": [
+    {
+      "text": "fridge has stopped cooling",
+      "gold": "cooling",
+      "predicted": "cooling"
+    },
+    {
+      "text": "AC cooling issue",
+      "gold": "cooling",
+      "predicted": "cooling"
+    },
+    {
+      "text": "fan making strange noise",
+      "gold": "noise",
+      "predicted": "noise"
+    },
+    {
+      "text": "मोटर शोर करती है",
+      "gold": "noise",
+      "predicted": "noise"
+    },
+    {
+      "text": "washer leaking water",
+      "gold": "leak",
+      "predicted": "leak"
+    },
+    {
+      "text": "नल से पानी टपकता है",
+      "gold": "leak",
+      "predicted": "leak"
+    },
+    {
+      "text": "microwave has no power",
+      "gold": "power",
+      "predicted": "power"
+    },
+    {
+      "text": "मशीन चालू नहीं होती",
+      "gold": "power",
+      "predicted": "power"
+    },
+    {
+      "text": "drum rattles",
+      "gold": "noise",
+      "predicted": "unknown"
+    },
+    {
+      "text": "screen flickers",
+      "gold": "unknown",
+      "predicted": "unknown"
+    }
+  ]
+}

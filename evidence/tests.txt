@@ -1,0 +1,16 @@
+test_ambiguous (test_agent.Agent.test_ambiguous) ... ok
+test_bad_input (test_agent.Agent.test_bad_input) ... ok
+test_batch (test_agent.Agent.test_batch) ... ok
+test_free_text (test_agent.Agent.test_free_text) ... ok
+test_jsonl (test_agent.Agent.test_jsonl) ... ok
+test_model_down (test_agent.Agent.test_model_down) ... ok
+test_release_before_move (test_agent.Agent.test_release_before_move) ... ok
+test_required (test_agent.Agent.test_required) ... ok
+test_unknown_price (test_agent.Agent.test_unknown_price) ... ok
+test_urgent_optout (test_agent.Agent.test_urgent_optout) ... ok
+test_real_databases (test_agent.Storage.test_real_databases) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.747s
+
+OK

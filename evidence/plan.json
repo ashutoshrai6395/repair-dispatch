@@ -1,0 +1,364 @@
+{
+  "Anu": {
+    "key": "1",
+    "text": "AC not cooling, near Lake Mall, 9 am",
+    "question": "What is the inspection fee?",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "AC not cooling, near Lake Mall, 9 am",
+      "What is the inspection fee?",
+      "The inspection fee is ₹250. Repairs are quoted separately.",
+      "Booked for 09:00."
+    ],
+    "status": "scheduled",
+    "reason": "Requested time available and details verified.",
+    "details": {
+      "problem": "AC not cooling",
+      "landmark": "Lake Mall",
+      "slot": "09"
+    },
+    "prediction": {
+      "category": "cooling",
+      "probability": 0.8570566518429267
+    },
+    "evidence": [
+      {
+        "source": "F1",
+        "answer": "The inspection fee is ₹250. Repairs are quoted separately.",
+        "score": 0.885,
+        "mode": "extractive"
+      }
+    ],
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "09",
+    "available": [
+      "09",
+      "11",
+      "16"
+    ],
+    "slot": "09",
+    "tech": "Asha"
+  },
+  "Dev": {
+    "key": "1",
+    "text": "फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, सुबह 9 बजे",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, सुबह 9 बजे",
+      "Booked for 09:00."
+    ],
+    "status": "scheduled",
+    "reason": "Requested time available and details verified.",
+    "details": {
+      "problem": "फ्रिज ठंडा नहीं हो रहा",
+      "landmark": "मंदिर",
+      "slot": "09"
+    },
+    "prediction": {
+      "category": "cooling",
+      "probability": 0.8479065735353755
+    },
+    "evidence": [],
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "09",
+    "available": [
+      "09",
+      "11",
+      "16"
+    ],
+    "slot": "09",
+    "tech": "Kabir"
+  },
+  "Ira": {
+    "key": "1",
+    "text": "Washer leaking water, by Hill School, 09:00",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "Washer leaking water, by Hill School, 09:00",
+      "Booked for 09:00."
+    ],
+    "status": "scheduled",
+    "reason": "Requested time available and details verified.",
+    "details": {
+      "problem": "Washer leaking water",
+      "landmark": "Hill School",
+      "slot": "09"
+    },
+    "prediction": {
+      "category": "leak",
+      "probability": 0.9007610216659425
+    },
+    "evidence": [],
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "09",
+    "available": [
+      "09",
+      "11",
+      "16"
+    ],
+    "slot": "09",
+    "tech": "Meera"
+  },
+  "Jai": {
+    "key": "2",
+    "text": "",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "2",
+      "Your visit is cancelled."
+    ],
+    "status": "cancelled",
+    "reason": "Customer cancelled. Release slot.",
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "11",
+    "available": [
+      "11",
+      "16"
+    ]
+  },
+  "Kavi": {
+    "key": "3",
+    "text": "Fan making noise, near Lotus Gate, 4 pm",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "3",
+      "Let’s check another time.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "Fan making noise, near Lotus Gate, 4 pm",
+      "Booked for 16:00."
+    ],
+    "status": "scheduled",
+    "reason": "Requested time available and details verified.",
+    "details": {
+      "problem": "Fan making noise",
+      "landmark": "Lotus Gate",
+      "slot": "16"
+    },
+    "prediction": {
+      "category": "noise",
+      "probability": 0.8680918345216758
+    },
+    "evidence": [],
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "11",
+    "available": [
+      "11",
+      "16"
+    ],
+    "slot": "16",
+    "tech": "Asha"
+  },
+  "Leela": {
+    "key": "1",
+    "text": "Washer not working, near Court, 11 am",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "Washer not working, near Court, 11 am",
+      "Booked for 11:00."
+    ],
+    "status": "scheduled",
+    "reason": "Requested time available and details verified.",
+    "details": {
+      "problem": "Washer not working",
+      "landmark": "Court",
+      "slot": "11"
+    },
+    "prediction": {
+      "category": "power",
+      "probability": 0.5605459663565766
+    },
+    "evidence": [],
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "11",
+    "available": [
+      "11",
+      "16"
+    ],
+    "slot": "11",
+    "tech": "Asha"
+  },
+  "Maya": {
+    "key": "1",
+    "text": "AC not cooling, near Park, 2 pm",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "AC not cooling, near Park, 2 pm",
+      "Booked for 14:00."
+    ],
+    "status": "scheduled",
+    "reason": "Requested time available and details verified.",
+    "details": {
+      "problem": "AC not cooling",
+      "landmark": "Park",
+      "slot": "14"
+    },
+    "prediction": {
+      "category": "cooling",
+      "probability": 0.8570566518429267
+    },
+    "evidence": [],
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "14",
+    "available": [
+      "11",
+      "14",
+      "16"
+    ],
+    "slot": "14",
+    "tech": "Asha"
+  },
+  "Neel": {
+    "key": "1",
+    "text": "Burning smell from fridge, near Bus Stand, 2 pm",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "Burning smell from fridge, near Bus Stand, 2 pm",
+      "Urgent report received. Escalating immediately.",
+      "Possible hazard. Immediate human review."
+    ],
+    "status": "urgent",
+    "reason": "Possible hazard. Immediate human review.",
+    "human": true,
+    "optout": false,
+    "urgent": true,
+    "original": "14",
+    "available": [
+      "11",
+      "14",
+      "16"
+    ]
+  },
+  "Omi": {
+    "key": "1",
+    "text": "पानी लीक हो रहा है, बाजार के पास, दोपहर 2 बजे",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "पानी लीक हो रहा है, बाजार के पास, दोपहर 2 बजे",
+      "Booked for 14:00."
+    ],
+    "status": "scheduled",
+    "reason": "Requested time available and details verified.",
+    "details": {
+      "problem": "पानी लीक हो रहा है",
+      "landmark": "बाजार",
+      "slot": "14"
+    },
+    "prediction": {
+      "category": "leak",
+      "probability": 0.6289751195142327
+    },
+    "evidence": [],
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "14",
+    "available": [
+      "11",
+      "14",
+      "16"
+    ],
+    "slot": "14",
+    "tech": "Kabir"
+  },
+  "Pari": {
+    "key": "1",
+    "text": "Fan making noise, near Central Library, 4 pm",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "Fan making noise, near Central Library, 4 pm",
+      "Booked for 16:00."
+    ],
+    "status": "scheduled",
+    "reason": "Requested time available and details verified.",
+    "details": {
+      "problem": "Fan making noise",
+      "landmark": "Central Library",
+      "slot": "16"
+    },
+    "prediction": {
+      "category": "noise",
+      "probability": 0.8680918345216758
+    },
+    "evidence": [],
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "16",
+    "available": [
+      "11",
+      "16"
+    ],
+    "slot": "16",
+    "tech": "Kabir"
+  },
+  "Ravi": {
+    "slot": "11",
+    "human": false,
+    "status": "promoted",
+    "reason": "Preconfirmed FIFO match for open capacity.",
+    "tech": "Kabir"
+  },
+  "Sia": {
+    "human": false,
+    "status": "waiting",
+    "reason": "No available time matching preference."
+  },
+  "Tara": {
+    "human": false,
+    "status": "waiting",
+    "reason": "No available time matching preference."
+  },
+  "Ved": {
+    "slot": "16",
+    "human": false,
+    "status": "promoted",
+    "reason": "Preconfirmed FIFO match for open capacity.",
+    "tech": "Meera"
+  }
+}

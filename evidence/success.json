@@ -1,0 +1,172 @@
+{
+  "name": "repair-call",
+  "run_type": "chain",
+  "start": "2026-12-26T17:31:39.701649+00:00",
+  "end": "2026-12-26T17:31:39.751865+00:00",
+  "error": null,
+  "children": [
+    {
+      "name": "LangGraph",
+      "run_type": "chain",
+      "start": "2026-12-26T17:31:39.707412+00:00",
+      "end": "2026-12-26T17:31:39.751636+00:00",
+      "error": null,
+      "children": [
+        {
+          "name": "call",
+          "run_type": "chain",
+          "start": "2026-12-26T17:31:39.725114+00:00",
+          "end": "2026-12-26T17:31:39.729107+00:00",
+          "error": null,
+          "children": [
+            {
+              "name": "RunnableCallable",
+              "run_type": "chain",
+              "start": "2026-12-26T17:31:39.728568+00:00",
+              "end": "2026-12-26T17:31:39.728922+00:00",
+              "error": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "name": "detail",
+          "run_type": "chain",
+          "start": "2026-12-26T17:31:39.729833+00:00",
+          "end": "2026-12-26T17:31:39.743882+00:00",
+          "error": null,
+          "children": [
+            {
+              "name": "RunnableSequence",
+              "run_type": "chain",
+              "start": "2026-12-26T17:31:39.733005+00:00",
+              "end": "2026-12-26T17:31:39.738467+00:00",
+              "error": null,
+              "children": [
+                {
+                  "name": "PromptTemplate",
+                  "run_type": "prompt",
+                  "start": "2026-12-26T17:31:39.734559+00:00",
+                  "end": "2026-12-26T17:31:39.735075+00:00",
+                  "error": null,
+                  "children": []
+                },
+                {
+                  "name": "parse",
+                  "run_type": "chain",
+                  "start": "2026-12-26T17:31:39.735257+00:00",
+                  "end": "2026-12-26T17:31:39.737683+00:00",
+                  "error": null,
+                  "children": []
+                },
+                {
+                  "name": "PydanticOutputParser",
+                  "run_type": "parser",
+                  "start": "2026-12-26T17:31:39.737855+00:00",
+                  "end": "2026-12-26T17:31:39.738423+00:00",
+                  "error": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "name": "RunnableSequence",
+              "run_type": "chain",
+              "start": "2026-12-26T17:31:39.738587+00:00",
+              "end": "2026-12-26T17:31:39.743777+00:00",
+              "error": null,
+              "children": [
+                {
+                  "name": "PromptTemplate",
+                  "run_type": "prompt",
+                  "start": "2026-12-26T17:31:39.738955+00:00",
+                  "end": "2026-12-26T17:31:39.739494+00:00",
+                  "error": null,
+                  "children": []
+                },
+                {
+                  "name": "local_logistic_regression",
+                  "run_type": "chain",
+                  "start": "2026-12-26T17:31:39.739735+00:00",
+                  "end": "2026-12-26T17:31:39.742653+00:00",
+                  "error": null,
+                  "children": []
+                },
+                {
+                  "name": "PydanticOutputParser",
+                  "run_type": "parser",
+                  "start": "2026-12-26T17:31:39.743000+00:00",
+                  "end": "2026-12-26T17:31:39.743726+00:00",
+                  "error": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "decide",
+          "run_type": "chain",
+          "start": "2026-12-26T17:31:39.746825+00:00",
+          "end": "2026-12-26T17:31:39.750820+00:00",
+          "error": null,
+          "children": [
+            {
+              "name": "RunnableCallable",
+              "run_type": "chain",
+              "start": "2026-12-26T17:31:39.750531+00:00",
+              "end": "2026-12-26T17:31:39.750769+00:00",
+              "error": null,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "row": [
+      "1",
+      "Fan making noise, near River Gate, 11 am",
+      ""
+    ],
+    "original": "11",
+    "available": null
+  },
+  "outputs": {
+    "key": "1",
+    "text": "Fan making noise, near River Gate, 11 am",
+    "question": "",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "Fan making noise, near River Gate, 11 am",
+      "Booked for 11:00."
+    ],
+    "status": "scheduled",
+    "reason": "Requested time available and details verified.",
+    "details": {
+      "problem": "Fan making noise",
+      "landmark": "River Gate",
+      "slot": "11"
+    },
+    "prediction": {
+      "category": "noise",
+      "probability": 0.8680918345216758
+    },
+    "evidence": [],
+    "human": false,
+    "optout": false,
+    "urgent": false,
+    "original": "11",
+    "available": [
+      "09",
+      "11",
+      "14",
+      "16"
+    ],
+    "slot": "11"
+  }
+}

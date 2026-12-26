@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Repair Dispatch | Platform integration</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{font:16px/1.46 Arial,sans-serif;color:#132d3c;background:#fff;max-width:794px;margin:auto;padding:48px;print-color-adjust:exact}
+header,footer{display:flex;justify-content:space-between;letter-spacing:2px;font-size:12px;font-weight:bold;color:#00685d}
+h1{font-size:39px;line-height:1.15;margin:34px 0 10px;letter-spacing:-1px}
+h2{font-size:21px;color:#00685d;margin:0 0 6px}
+p{margin:0 0 10px}
+nav{background:#103447;color:white;padding:18px;margin:24px 0;display:flex;justify-content:space-between;font-weight:bold}
+section{border-top:1px solid #a3bdc2;padding:15px 0 8px}
+code{color:#00596a;font-size:14px}footer{border-top:3px solid #087972;padding-top:18px}
+@media(max-width:600px){body{padding:18px}nav{flex-wrap:wrap;gap:9px}code{overflow-wrap:anywhere}}
+</style>
+<header>REPAIR DISPATCH <span>INTEGRATION DESIGN &nbsp; / &nbsp; 01</span></header>
+<h1>From booking to technician roster</h1>
+<p>Proposed platform contract for the text simulator. The booking service owns visit revisions and consent. The agent proposes a schedule for tomorrow in India.</p>
+<nav>Booking API <span>→</span> Call queue <span>→</span> Agent graph <span>→</span> Dispatch API</nav>
+<section><h2>01 &nbsp; Import the next day’s visits</h2>
+<p><code>GET /v1/visits?date=YYYY-MM-DD</code> returns visit ID, revision, customer reference, consent, reserved slot and service zone. Fetch technician availability and ranked standby preferences for the same date. Check suppression again immediately before dialing.</p></section>
+<section><h2>02 &nbsp; Receive calls once per event</h2>
+<p><code>POST /hooks/calls</code> accepts event ID, visit ID, attempt, sequence, key or transcript and timestamp. Verify the provider signature and reject stale events. Write the event before returning 202. A unique event ID makes retries safe. Ignore older sequences except opt-outs and hazard alerts.</p></section>
+<section><h2>03 &nbsp; Reserve capacity and record the decision</h2>
+<p>PostgreSQL joins customers, visits, technicians, waiting_list and responses. Commit schedule and outbox together. Enforce one technician per date and slot for each assignment and one assignment per visit. Upsert transcripts, extracted fields and reasons in MongoDB by event ID.</p>
+<p><code>PUT /v1/visits/{id}/assignment</code> carries technician, time and reason with an idempotency key and <code>If-Match</code> revision. On 409 or 412 reload capacity and replan before promising a time.</p></section>
+<section><h2>04 &nbsp; Recover and hand off</h2>
+<p>Send urgent cases to the duty manager immediately. Route ambiguity or unknown prices to <code>POST /v1/reviews</code> with evidence. Publish signed <code>visit.updated</code> and <code>review.created</code> webhooks. Enforce opt-outs across all retries.</p>
+<p>Retry timeouts and 5xx with backoff and jitter. After three failures alert operations and quarantine the event. Monitor queue age and reconcile nightly. Use scoped service credentials, encryption, redacted traces and a retention policy for transcripts.</p></section>
+<footer>ASHUTOSH BUX RAI <span>DESIGN ONLY &nbsp; / &nbsp; MOCK DATA</span></footer></html>

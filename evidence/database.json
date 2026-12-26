@@ -1,0 +1,120 @@
+{
+  "day": "2026-12-27",
+  "schedule": [
+    [
+      "Asha",
+      9,
+      "Anu",
+      "scheduled"
+    ],
+    [
+      "Asha",
+      11,
+      "Leela",
+      "scheduled"
+    ],
+    [
+      "Asha",
+      14,
+      "Maya",
+      "scheduled"
+    ],
+    [
+      "Asha",
+      16,
+      "Kavi",
+      "scheduled"
+    ],
+    [
+      "Kabir",
+      9,
+      "Dev",
+      "scheduled"
+    ],
+    [
+      "Kabir",
+      11,
+      "Ravi",
+      "promoted"
+    ],
+    [
+      "Kabir",
+      14,
+      "Omi",
+      "scheduled"
+    ],
+    [
+      "Kabir",
+      16,
+      "Pari",
+      "scheduled"
+    ],
+    [
+      "Meera",
+      9,
+      "Ira",
+      "scheduled"
+    ],
+    [
+      "Meera",
+      16,
+      "Ved",
+      "promoted"
+    ]
+  ],
+  "document": {
+    "_id": "2026-12-27-2",
+    "day": "2026-12-27",
+    "key": "1",
+    "slot": "09",
+    "tech": "Kabir",
+    "text": "फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, सुबह 9 बजे",
+    "human": false,
+    "optout": false,
+    "reason": "Requested time available and details verified.",
+    "status": "scheduled",
+    "urgent": false,
+    "details": {
+      "slot": "09",
+      "problem": "फ्रिज ठंडा नहीं हो रहा",
+      "landmark": "मंदिर"
+    },
+    "customer": 2,
+    "evidence": [],
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "फ्रिज ठंडा नहीं हो रहा, मंदिर के पास, सुबह 9 बजे",
+      "Booked for 09:00."
+    ],
+    "original": "09",
+    "question": "",
+    "available": [
+      "09",
+      "11",
+      "16"
+    ],
+    "prediction": {
+      "category": "cooling",
+      "probability": 0.8479065735353755
+    }
+  },
+  "review": [
+    {
+      "_id": "2026-12-27-8",
+      "reason": "Possible hazard. Immediate human review.",
+      "status": "urgent",
+      "customer": 8
+    }
+  ],
+  "counts": {
+    "customers": 14,
+    "visits": 14,
+    "technicians": 3,
+    "waiting_list": 4,
+    "responses": 10,
+    "schedule": 10
+  }
+}

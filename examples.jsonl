@@ -1,0 +1,10 @@
+{"input": "Freezer not cooling, West gate, 9 am", "output": {"problem": "Freezer not cooling", "landmark": "West gate", "slot": "09"}}
+{"input": "फ्रिज बंद है, स्कूल, सुबह 11 बजे", "output": {"problem": "फ्रिज बंद है", "landmark": "स्कूल", "slot": "11"}}
+{"input": "Fan making noise, Green Park, 2 pm", "output": {"problem": "Fan making noise", "landmark": "Green Park", "slot": "14"}}
+{"input": "पानी टपकता है, डाकघर, शाम 4 बजे", "output": {"problem": "पानी टपकता है", "landmark": "डाकघर", "slot": "16"}}
+{"input": "Washer leaking, Bus stop, 11 am", "output": {"problem": "Washer leaking", "landmark": "Bus stop", "slot": "11"}}
+{"input": "एसी ठंडा नहीं हो रहा, बैंक, सुबह 9 बजे", "output": {"problem": "एसी ठंडा नहीं हो रहा", "landmark": "बैंक", "slot": "09"}}
+{"input": "Dryer has no power, Clock tower, 4 pm", "output": {"problem": "Dryer has no power", "landmark": "Clock tower", "slot": "16"}}
+{"input": "मशीन शोर करती है, अस्पताल, दोपहर 2 बजे", "output": {"problem": "मशीन शोर करती है", "landmark": "अस्पताल", "slot": "14"}}
+{"input": "Heater not working, Tower B, later", "output": {"problem": "Heater not working", "landmark": "Tower B", "slot": null}}
+{"input": "फ्रिज चालू नहीं होता, पुल, शायद शाम", "output": {"problem": "फ्रिज चालू नहीं होता", "landmark": "पुल", "slot": null}}

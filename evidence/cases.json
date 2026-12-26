@@ -1,0 +1,158 @@
+[
+  {
+    "case": 1,
+    "input": [
+      "7",
+      "",
+      ""
+    ],
+    "expected": "invalid",
+    "actual": "invalid",
+    "human": true,
+    "reason": "Wrong key. Confirmation required.",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "7",
+      "Invalid key. We could not confirm.",
+      "Wrong key. Confirmation required."
+    ]
+  },
+  {
+    "case": 2,
+    "input": [
+      "",
+      "",
+      ""
+    ],
+    "expected": "no_answer",
+    "actual": "no_answer",
+    "human": true,
+    "reason": "No answer. Hold for follow-up.",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "[no answer]",
+      "No answer.",
+      "No answer. Hold for follow-up."
+    ]
+  },
+  {
+    "case": 3,
+    "input": [
+      "1",
+      "Actually, I will not be home",
+      ""
+    ],
+    "expected": "withdrawn",
+    "actual": "withdrawn",
+    "human": true,
+    "reason": "Availability withdrawn. Clarify before dispatch.",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "Actually, I will not be home",
+      "Availability withdrawn. Clarify before dispatch."
+    ]
+  },
+  {
+    "case": 4,
+    "input": [
+      "3",
+      "Come sometime after lunch, maybe",
+      ""
+    ],
+    "expected": "unclear",
+    "actual": "unclear",
+    "human": true,
+    "reason": "Need one definite time tomorrow.",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "3",
+      "Let’s check another time.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "Come sometime after lunch, maybe",
+      "Need one definite time tomorrow."
+    ]
+  },
+  {
+    "case": 5,
+    "input": [
+      "3",
+      "Fan making noise, near Gate B, 9 am",
+      ""
+    ],
+    "expected": "full",
+    "actual": "full",
+    "human": true,
+    "reason": "Requested slot full. Ask before changing time.",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "3",
+      "Let’s check another time.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "Fan making noise, near Gate B, 9 am",
+      "Requested slot full. Ask before changing time."
+    ]
+  },
+  {
+    "case": 6,
+    "input": [
+      "1",
+      "There is a burning smell from the appliance",
+      ""
+    ],
+    "expected": "urgent",
+    "actual": "urgent",
+    "human": true,
+    "reason": "Possible hazard. Immediate human review.",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "There is a burning smell from the appliance",
+      "Urgent report received. Escalating immediately.",
+      "Possible hazard. Immediate human review."
+    ]
+  },
+  {
+    "case": 7,
+    "input": [
+      "1",
+      "AC not cooling, near Lake, 11 am",
+      "How much will the repair cost?"
+    ],
+    "expected": "unknown",
+    "actual": "unknown",
+    "human": true,
+    "reason": "FAQ has no verified answer. Request human response.",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Thanks for confirming.",
+      "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+      "AC not cooling, near Lake, 11 am",
+      "How much will the repair cost?",
+      "I don’t know. I will pass this to a person.",
+      "FAQ has no verified answer. Request human response."
+    ]
+  },
+  {
+    "case": 8,
+    "input": [
+      "Do not call me again",
+      "",
+      ""
+    ],
+    "expected": "suppressed",
+    "actual": "suppressed",
+    "human": true,
+    "reason": "Do not call. Review booking without calling.",
+    "messages": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "Do not call me again",
+      "We will stop calling.",
+      "Do not call. Review booking without calling."
+    ]
+  }
+]

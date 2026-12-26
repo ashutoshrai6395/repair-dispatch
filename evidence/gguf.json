@@ -1,0 +1,45 @@
+{
+  "key": "1",
+  "text": "AC not cooling, near Lake Mall, 9 am",
+  "question": "What is the inspection fee?",
+  "messages": [
+    "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+    "1",
+    "Thanks for confirming.",
+    "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+    "AC not cooling, near Lake Mall, 9 am",
+    "What is the inspection fee?",
+    "The inspection fee is ₹250. Repairs are quoted separately.",
+    "Booked for 09:00."
+  ],
+  "status": "scheduled",
+  "reason": "Requested time available and details verified.",
+  "details": {
+    "problem": "AC not cooling",
+    "landmark": "Lake Mall",
+    "slot": "09"
+  },
+  "prediction": {
+    "category": "cooling",
+    "probability": 0.8570566518429267
+  },
+  "evidence": [
+    {
+      "source": "F1",
+      "answer": "The inspection fee is ₹250. Repairs are quoted separately.",
+      "score": 0.885,
+      "mode": "local-gguf"
+    }
+  ],
+  "human": false,
+  "optout": false,
+  "urgent": false,
+  "original": "11",
+  "available": [
+    "09",
+    "11",
+    "14",
+    "16"
+  ],
+  "slot": "09"
+}
