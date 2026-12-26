@@ -1,13 +1,14 @@
 """Generate only the two synthetic review cases. Public sharing is opt-in."""
 
+import asyncio
 import getpass
 import os
-import time
 import uuid
 
 from langchain_core.tracers.langchain import wait_for_all_tracers
-from langsmith import Client, tracing_context
-from langsmith.utils import LangSmithError, LangSmithNotFoundError
+from langsmith import APIError, Client, NotFoundError, tracing_context
+from langsmith.address import agent_address
+from langsmith.utils import LangSmithError, get_host_url
 
 from agent import run
 
@@ -45,7 +46,9 @@ def publish():
         try:
             workspace = str(uuid.UUID(workspace))
         except ValueError:
-            raise SystemExit("Invalid workspace ID. Use the UUID from Settings > General.") from None
+            raise SystemExit(
+                "Invalid workspace ID. Use the UUID from Settings > General."
+            ) from None
     token = (
         os.getenv("LANGSMITH_API_KEY")
         or getpass.getpass("LangSmith API key (hidden, never saved): ").strip()
@@ -55,35 +58,66 @@ def publish():
     try:
         client = Client(api_key=token, workspace_id=workspace or None)
         upload(client)
-    except LangSmithError as exc:
+    except (LangSmithError, APIError) as exc:
         if "403" in str(exc) or "401" in str(exc):
             raise SystemExit(
                 "LangSmith denied access. Check the region, workspace ID and personal "
                 "token permissions. Tracing Only keys cannot read runs. "
                 "If only sharing failed, check RepairDesk before retrying."
             ) from None
-        raise SystemExit(f"LangSmith request failed ({type(exc).__name__}). Check RepairDesk.") from None
+        raise SystemExit(
+            f"LangSmith request failed ({type(exc).__name__}). Check RepairDesk."
+        ) from None
 
 
 def upload(client):
     print("Using LangSmith endpoint", client.api_url)
-    print("The next validation error is intentional for the failed trace.")
-    with tracing_context(enabled=True, project_name="RepairDesk", client=client):
-        ids = pair()
+    print("Checking agent access before upload...")
+    try:
+        agent = client.agents.retrieve("repair-dispatch")
+    except NotFoundError:
+        if (
+            input(
+                "Register RepairDesk in this workspace for tracing? Type YES: "
+            ).strip()
+            != "YES"
+        ):
+            raise SystemExit("No registration or upload performed.")
+        agent = client.agents.create(id="repair-dispatch", name="RepairDesk")
+    env = next((e for e in agent.environments if e.environment == "LOCAL"), None)
+    if not env:
+        raise SystemExit("Check access to the agent's Local environment.")
+    print("Agent ready. The next validation error is intentional.")
+    roots = []
+    with tracing_context(
+        enabled=True, address=agent_address(agent.id, "local"), client=client
+    ):
+        ids = pair(roots.append)
     wait_for_all_tracers()
     client.flush()
+    print("Checking uploaded runs in the Local environment...")
+    starts = {str(root.id): root.start_time for root in roots}
+    asyncio.run(verify_and_share(client, env.tracer_session_id, ids, starts))
+
+
+async def verify_and_share(client, session, ids, starts):
     for i, rid in enumerate(ids):
         for _ in range(20):
             try:
-                trace = client.read_run(rid)
+                trace = await client.runs.retrieve(
+                    str(rid),
+                    project_id=session,
+                    start_time=starts[str(rid)],
+                    selects=["ID", "END_TIME", "ERROR"],
+                )
                 if trace.end_time:
                     break
-            except LangSmithNotFoundError:
+            except NotFoundError:
                 pass
-            time.sleep(1)
+            await asyncio.sleep(1)
         else:
             raise SystemExit(f"Check RepairDesk manually for {rid}")
-        if bool(trace.error) != bool(i):
+        if str(trace.id) != str(rid) or bool(trace.error) != bool(i):
             raise SystemExit(f"Unexpected run status for {rid}")
         print("Verified", "failed" if i else "successful", rid)
     if (
@@ -91,7 +125,15 @@ def upload(client):
         == "YES"
     ):
         for label, rid in zip(["Success", "Failure"], ids):
-            print(label, client.share_run(rid))
+            share = await client.runs.share.create(
+                str(rid), session_id=session, trace_id=str(rid)
+            )
+            if not share.share_token:
+                raise SystemExit("Sharing returned no public link.")
+            print(
+                label,
+                f"{get_host_url(None, client.api_url)}/public/{share.share_token}/r",
+            )
 
 
 def local():
