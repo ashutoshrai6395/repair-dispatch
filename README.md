@@ -4,7 +4,7 @@
 
 Ten repair visits are booked for tomorrow. Which homes are ready, and who can take an opening? This mock run produces eight appointments from the original list, two from standby and one urgent review. The cancelled visit and the held visit stay visible in the decision log.
 
-[Three-minute narrated walkthrough](Repair-Dispatch-Demo.mp4) · [One-page integration design](integration.pdf) · [Eight cases](evidence/cases.json) · [Training examples](examples.jsonl) · [Saved database output](evidence/database.json)
+[LangSmith trace review](evidence/traces.md) · [Three-minute narrated walkthrough](Repair-Dispatch-Demo.mp4) · [One-page integration design](integration.pdf) · [Eight cases](evidence/cases.json) · [Training examples](examples.jsonl) · [Saved database output](evidence/database.json)
 
 ## Run locally
 
@@ -108,9 +108,9 @@ The storage test is skipped by default. For a fresh disposable database pair wit
 
 ## LangSmith
 
-[Successful local trace](evidence/success.json) and [failed local trace](evidence/failure.json) are summaries exported from real LangSmith SDK RunTree objects in local mode. Run `python traces.py` to regenerate. An overlength reply deliberately fails validation. A business handoff is a successful execution, so it is unsuitable as an error trace.
+[Successful local trace](evidence/success.json) and [failed local trace](evidence/failure.json) are summaries exported from real LangSmith SDK RunTree objects in local mode. Run `python traces.py` followed by `python trace_report.py` to regenerate and validate the run hierarchy. An overlength reply deliberately fails validation. A business handoff is a successful execution, so it is unsuitable as an error trace.
 
-Hosted links require a LangSmith account. Run `python main.py traces` in a terminal and enter the key at the hidden prompt or use LANGSMITH_API_KEY. The script traces two synthetic calls under RepairDesk, reads each result back and asks before making those traces public. Check any links in a signed-out window. No hosted upload was verified in this build.
+Hosted links require a LangSmith account with available tracing quota. On Windows with Python 3.12 installed, extract the repository and double-click Run-Traces.cmd to install dependencies and start the hidden key prompt. The launcher has not been tested on Windows. For manual setup, use the commands above. Run `python main.py traces` in a terminal and enter the key at the hidden prompt or use LANGSMITH_API_KEY. The script traces two synthetic calls under RepairDesk, reads each result back and asks before making those traces public. Check any links in a signed-out window. No hosted upload was verified in this build.
 
 ## Scope and attribution
 

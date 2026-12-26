@@ -1,129 +1,7 @@
 {
-  "name": "repair-call",
-  "run_type": "chain",
-  "start": "2026-12-26T17:31:39.701649+00:00",
-  "end": "2026-12-26T17:31:39.751865+00:00",
-  "error": null,
-  "children": [
-    {
-      "name": "LangGraph",
-      "run_type": "chain",
-      "start": "2026-12-26T17:31:39.707412+00:00",
-      "end": "2026-12-26T17:31:39.751636+00:00",
-      "error": null,
-      "children": [
-        {
-          "name": "call",
-          "run_type": "chain",
-          "start": "2026-12-26T17:31:39.725114+00:00",
-          "end": "2026-12-26T17:31:39.729107+00:00",
-          "error": null,
-          "children": [
-            {
-              "name": "RunnableCallable",
-              "run_type": "chain",
-              "start": "2026-12-26T17:31:39.728568+00:00",
-              "end": "2026-12-26T17:31:39.728922+00:00",
-              "error": null,
-              "children": []
-            }
-          ]
-        },
-        {
-          "name": "detail",
-          "run_type": "chain",
-          "start": "2026-12-26T17:31:39.729833+00:00",
-          "end": "2026-12-26T17:31:39.743882+00:00",
-          "error": null,
-          "children": [
-            {
-              "name": "RunnableSequence",
-              "run_type": "chain",
-              "start": "2026-12-26T17:31:39.733005+00:00",
-              "end": "2026-12-26T17:31:39.738467+00:00",
-              "error": null,
-              "children": [
-                {
-                  "name": "PromptTemplate",
-                  "run_type": "prompt",
-                  "start": "2026-12-26T17:31:39.734559+00:00",
-                  "end": "2026-12-26T17:31:39.735075+00:00",
-                  "error": null,
-                  "children": []
-                },
-                {
-                  "name": "parse",
-                  "run_type": "chain",
-                  "start": "2026-12-26T17:31:39.735257+00:00",
-                  "end": "2026-12-26T17:31:39.737683+00:00",
-                  "error": null,
-                  "children": []
-                },
-                {
-                  "name": "PydanticOutputParser",
-                  "run_type": "parser",
-                  "start": "2026-12-26T17:31:39.737855+00:00",
-                  "end": "2026-12-26T17:31:39.738423+00:00",
-                  "error": null,
-                  "children": []
-                }
-              ]
-            },
-            {
-              "name": "RunnableSequence",
-              "run_type": "chain",
-              "start": "2026-12-26T17:31:39.738587+00:00",
-              "end": "2026-12-26T17:31:39.743777+00:00",
-              "error": null,
-              "children": [
-                {
-                  "name": "PromptTemplate",
-                  "run_type": "prompt",
-                  "start": "2026-12-26T17:31:39.738955+00:00",
-                  "end": "2026-12-26T17:31:39.739494+00:00",
-                  "error": null,
-                  "children": []
-                },
-                {
-                  "name": "local_logistic_regression",
-                  "run_type": "chain",
-                  "start": "2026-12-26T17:31:39.739735+00:00",
-                  "end": "2026-12-26T17:31:39.742653+00:00",
-                  "error": null,
-                  "children": []
-                },
-                {
-                  "name": "PydanticOutputParser",
-                  "run_type": "parser",
-                  "start": "2026-12-26T17:31:39.743000+00:00",
-                  "end": "2026-12-26T17:31:39.743726+00:00",
-                  "error": null,
-                  "children": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "decide",
-          "run_type": "chain",
-          "start": "2026-12-26T17:31:39.746825+00:00",
-          "end": "2026-12-26T17:31:39.750820+00:00",
-          "error": null,
-          "children": [
-            {
-              "name": "RunnableCallable",
-              "run_type": "chain",
-              "start": "2026-12-26T17:31:39.750531+00:00",
-              "end": "2026-12-26T17:31:39.750769+00:00",
-              "error": null,
-              "children": []
-            }
-          ]
-        }
-      ]
-    }
-  ],
+  "id": "52e2a26a-ef69-443c-85de-826d891318f1",
+  "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+  "parent_run_id": null,
   "inputs": {
     "row": [
       "1",
@@ -168,5 +46,431 @@
       "16"
     ],
     "slot": "11"
-  }
+  },
+  "name": "repair-call",
+  "run_type": "chain",
+  "start": "2026-12-26T17:59:14.539480+00:00",
+  "end": "2026-12-26T17:59:14.560977+00:00",
+  "error": null,
+  "children": [
+    {
+      "id": "01a2b381-bf6f-754f-90aa-f0ad26945505",
+      "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+      "parent_run_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+      "inputs": {
+        "key": "1",
+        "text": "Fan making noise, near River Gate, 11 am",
+        "question": "",
+        "original": "11",
+        "available": [
+          "09",
+          "11",
+          "14",
+          "16"
+        ],
+        "human": false
+      },
+      "outputs": {
+        "key": "1",
+        "text": "Fan making noise, near River Gate, 11 am",
+        "question": "",
+        "messages": [
+          "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+          "1",
+          "Thanks for confirming.",
+          "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+          "Fan making noise, near River Gate, 11 am",
+          "Booked for 11:00."
+        ],
+        "status": "scheduled",
+        "reason": "Requested time available and details verified.",
+        "details": {
+          "problem": "Fan making noise",
+          "landmark": "River Gate",
+          "slot": "11"
+        },
+        "prediction": {
+          "category": "noise",
+          "probability": 0.8680918345216758
+        },
+        "evidence": [],
+        "human": false,
+        "optout": false,
+        "urgent": false,
+        "original": "11",
+        "available": [
+          "09",
+          "11",
+          "14",
+          "16"
+        ],
+        "slot": "11"
+      },
+      "name": "LangGraph",
+      "run_type": "chain",
+      "start": "2026-12-26T17:59:14.543418+00:00",
+      "end": "2026-12-26T17:59:14.560907+00:00",
+      "error": null,
+      "children": [
+        {
+          "id": "01a2b381-bf76-723c-a0c9-63eb5929f93c",
+          "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+          "parent_run_id": "01a2b381-bf6f-754f-90aa-f0ad26945505",
+          "inputs": {
+            "key": "1",
+            "text": "Fan making noise, near River Gate, 11 am",
+            "question": "",
+            "human": false,
+            "original": "11",
+            "available": [
+              "09",
+              "11",
+              "14",
+              "16"
+            ]
+          },
+          "outputs": {
+            "messages": [
+              "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+              "1",
+              "Thanks for confirming."
+            ],
+            "optout": false,
+            "urgent": false
+          },
+          "name": "call",
+          "run_type": "chain",
+          "start": "2026-12-26T17:59:14.550092+00:00",
+          "end": "2026-12-26T17:59:14.551622+00:00",
+          "error": null,
+          "children": [
+            {
+              "id": "01a2b381-bf77-77a4-bbb9-bf1de03cb234",
+              "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+              "parent_run_id": "01a2b381-bf76-723c-a0c9-63eb5929f93c",
+              "inputs": {
+                "messages": [
+                  "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+                  "1",
+                  "Thanks for confirming."
+                ],
+                "optout": false,
+                "urgent": false,
+                "key": "1",
+                "text": "Fan making noise, near River Gate, 11 am",
+                "question": "",
+                "human": false,
+                "original": "11",
+                "available": [
+                  "09",
+                  "11",
+                  "14",
+                  "16"
+                ]
+              },
+              "outputs": {
+                "output": "detail"
+              },
+              "name": "RunnableCallable",
+              "run_type": "chain",
+              "start": "2026-12-26T17:59:14.551328+00:00",
+              "end": "2026-12-26T17:59:14.551520+00:00",
+              "error": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "01a2b381-bf78-733f-a660-3b33ba861a43",
+          "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+          "parent_run_id": "01a2b381-bf6f-754f-90aa-f0ad26945505",
+          "inputs": {
+            "key": "1",
+            "text": "Fan making noise, near River Gate, 11 am",
+            "question": "",
+            "messages": [
+              "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+              "1",
+              "Thanks for confirming."
+            ],
+            "human": false,
+            "optout": false,
+            "urgent": false,
+            "original": "11",
+            "available": [
+              "09",
+              "11",
+              "14",
+              "16"
+            ]
+          },
+          "outputs": {
+            "messages": [
+              "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+              "1",
+              "Thanks for confirming.",
+              "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+              "Fan making noise, near River Gate, 11 am",
+              "Booked for 11:00."
+            ],
+            "details": {
+              "problem": "Fan making noise",
+              "landmark": "River Gate",
+              "slot": "11"
+            },
+            "prediction": {
+              "category": "noise",
+              "probability": 0.8680918345216758
+            },
+            "evidence": []
+          },
+          "name": "detail",
+          "run_type": "chain",
+          "start": "2026-12-26T17:59:14.552457+00:00",
+          "end": "2026-12-26T17:59:14.558939+00:00",
+          "error": null,
+          "children": [
+            {
+              "id": "01a2b381-bf78-733f-a660-3b3420125b31",
+              "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+              "parent_run_id": "01a2b381-bf78-733f-a660-3b33ba861a43",
+              "inputs": {
+                "text": "Fan making noise, near River Gate, 11 am"
+              },
+              "outputs": {
+                "output": "<Details>"
+              },
+              "name": "RunnableSequence",
+              "run_type": "chain",
+              "start": "2026-12-26T17:59:14.552742+00:00",
+              "end": "2026-12-26T17:59:14.555861+00:00",
+              "error": null,
+              "children": [
+                {
+                  "id": "01a2b381-bf79-72b4-a940-3bfd344e28c1",
+                  "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+                  "parent_run_id": "01a2b381-bf78-733f-a660-3b3420125b31",
+                  "inputs": {
+                    "text": "Fan making noise, near River Gate, 11 am"
+                  },
+                  "outputs": {
+                    "output": "<StringPromptValue>"
+                  },
+                  "name": "PromptTemplate",
+                  "run_type": "prompt",
+                  "start": "2026-12-26T17:59:14.553253+00:00",
+                  "end": "2026-12-26T17:59:14.553581+00:00",
+                  "error": null,
+                  "children": []
+                },
+                {
+                  "id": "01a2b381-bf79-72b4-a940-3bfe5eded6c0",
+                  "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+                  "parent_run_id": "01a2b381-bf78-733f-a660-3b3420125b31",
+                  "inputs": {
+                    "input": "<StringPromptValue>"
+                  },
+                  "outputs": {
+                    "output": "{\"problem\": \"Fan making noise\", \"landmark\": \"River Gate\", \"slot\": \"11\"}"
+                  },
+                  "name": "parse",
+                  "run_type": "chain",
+                  "start": "2026-12-26T17:59:14.553741+00:00",
+                  "end": "2026-12-26T17:59:14.555129+00:00",
+                  "error": null,
+                  "children": []
+                },
+                {
+                  "id": "01a2b381-bf7b-75a2-add3-4cd1ff7800ed",
+                  "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+                  "parent_run_id": "01a2b381-bf78-733f-a660-3b3420125b31",
+                  "inputs": {
+                    "input": "{\"problem\": \"Fan making noise\", \"landmark\": \"River Gate\", \"slot\": \"11\"}"
+                  },
+                  "outputs": {
+                    "output": "<Details>"
+                  },
+                  "name": "PydanticOutputParser",
+                  "run_type": "parser",
+                  "start": "2026-12-26T17:59:14.555334+00:00",
+                  "end": "2026-12-26T17:59:14.555819+00:00",
+                  "error": null,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "01a2b381-bf7b-75a2-add3-4cd2c4624b9e",
+              "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+              "parent_run_id": "01a2b381-bf78-733f-a660-3b33ba861a43",
+              "inputs": {
+                "problem": "Fan making noise"
+              },
+              "outputs": {
+                "output": "<Prediction>"
+              },
+              "name": "RunnableSequence",
+              "run_type": "chain",
+              "start": "2026-12-26T17:59:14.555978+00:00",
+              "end": "2026-12-26T17:59:14.558861+00:00",
+              "error": null,
+              "children": [
+                {
+                  "id": "01a2b381-bf7c-760e-b39c-8503c1119773",
+                  "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+                  "parent_run_id": "01a2b381-bf7b-75a2-add3-4cd2c4624b9e",
+                  "inputs": {
+                    "problem": "Fan making noise"
+                  },
+                  "outputs": {
+                    "output": "<StringPromptValue>"
+                  },
+                  "name": "PromptTemplate",
+                  "run_type": "prompt",
+                  "start": "2026-12-26T17:59:14.556364+00:00",
+                  "end": "2026-12-26T17:59:14.556605+00:00",
+                  "error": null,
+                  "children": []
+                },
+                {
+                  "id": "01a2b381-bf7c-760e-b39c-8504f4fc0189",
+                  "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+                  "parent_run_id": "01a2b381-bf7b-75a2-add3-4cd2c4624b9e",
+                  "inputs": {
+                    "input": "<StringPromptValue>"
+                  },
+                  "outputs": {
+                    "output": "{\"category\": \"noise\", \"probability\": 0.8680918345216758}"
+                  },
+                  "name": "local_logistic_regression",
+                  "run_type": "chain",
+                  "start": "2026-12-26T17:59:14.556741+00:00",
+                  "end": "2026-12-26T17:59:14.558405+00:00",
+                  "error": null,
+                  "children": []
+                },
+                {
+                  "id": "01a2b381-bf7e-7605-8df6-03c71fa4fd86",
+                  "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+                  "parent_run_id": "01a2b381-bf7b-75a2-add3-4cd2c4624b9e",
+                  "inputs": {
+                    "input": "{\"category\": \"noise\", \"probability\": 0.8680918345216758}"
+                  },
+                  "outputs": {
+                    "output": "<Prediction>"
+                  },
+                  "name": "PydanticOutputParser",
+                  "run_type": "parser",
+                  "start": "2026-12-26T17:59:14.558562+00:00",
+                  "end": "2026-12-26T17:59:14.558824+00:00",
+                  "error": null,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "01a2b381-bf7f-72a4-8f89-25d411a2d722",
+          "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+          "parent_run_id": "01a2b381-bf6f-754f-90aa-f0ad26945505",
+          "inputs": {
+            "key": "1",
+            "text": "Fan making noise, near River Gate, 11 am",
+            "question": "",
+            "messages": [
+              "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+              "1",
+              "Thanks for confirming.",
+              "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+              "Fan making noise, near River Gate, 11 am",
+              "Booked for 11:00."
+            ],
+            "details": {
+              "problem": "Fan making noise",
+              "landmark": "River Gate",
+              "slot": "11"
+            },
+            "prediction": {
+              "category": "noise",
+              "probability": 0.8680918345216758
+            },
+            "evidence": [],
+            "human": false,
+            "optout": false,
+            "urgent": false,
+            "original": "11",
+            "available": [
+              "09",
+              "11",
+              "14",
+              "16"
+            ]
+          },
+          "outputs": {
+            "slot": "11",
+            "status": "scheduled",
+            "reason": "Requested time available and details verified."
+          },
+          "name": "decide",
+          "run_type": "chain",
+          "start": "2026-12-26T17:59:14.559405+00:00",
+          "end": "2026-12-26T17:59:14.560609+00:00",
+          "error": null,
+          "children": [
+            {
+              "id": "01a2b381-bf80-7057-b2fd-e11099e209d9",
+              "trace_id": "52e2a26a-ef69-443c-85de-826d891318f1",
+              "parent_run_id": "01a2b381-bf7f-72a4-8f89-25d411a2d722",
+              "inputs": {
+                "slot": "11",
+                "status": "scheduled",
+                "reason": "Requested time available and details verified.",
+                "key": "1",
+                "text": "Fan making noise, near River Gate, 11 am",
+                "question": "",
+                "messages": [
+                  "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+                  "1",
+                  "Thanks for confirming.",
+                  "What is the appliance problem, nearby landmark and preferred time? / समस्या, पास की जगह और समय बताएं।",
+                  "Fan making noise, near River Gate, 11 am",
+                  "Booked for 11:00."
+                ],
+                "details": {
+                  "problem": "Fan making noise",
+                  "landmark": "River Gate",
+                  "slot": "11"
+                },
+                "prediction": {
+                  "category": "noise",
+                  "probability": 0.8680918345216758
+                },
+                "evidence": [],
+                "human": false,
+                "optout": false,
+                "urgent": false,
+                "original": "11",
+                "available": [
+                  "09",
+                  "11",
+                  "14",
+                  "16"
+                ]
+              },
+              "outputs": {
+                "output": "__end__"
+              },
+              "name": "RunnableCallable",
+              "run_type": "chain",
+              "start": "2026-12-26T17:59:14.560296+00:00",
+              "end": "2026-12-26T17:59:14.560568+00:00",
+              "error": null,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -1,10 +1,7 @@
 {
-  "name": "repair-call",
-  "run_type": "chain",
-  "start": "2026-12-26T17:31:39.752469+00:00",
-  "end": "2026-12-26T17:31:39.753567+00:00",
-  "error": "ValueError('Expected three strings up to 500 characters')",
-  "children": [],
+  "id": "7b259d35-3b29-4caa-8d11-bb61dbe9b9d9",
+  "trace_id": "7b259d35-3b29-4caa-8d11-bb61dbe9b9d9",
+  "parent_run_id": null,
   "inputs": {
     "row": [
       "1",
@@ -16,5 +13,11 @@
   },
   "outputs": {
     "output": null
-  }
+  },
+  "name": "repair-call",
+  "run_type": "chain",
+  "start": "2026-12-26T17:59:14.561155+00:00",
+  "end": "2026-12-26T17:59:14.561647+00:00",
+  "error": "ValueError('Expected three strings up to 500 characters')",
+  "children": []
 }

@@ -78,8 +78,24 @@ def local():
     import json
     from pathlib import Path
 
+    def safe(value):
+        # Only serialize JSON primitives and containers from the synthetic calls.
+        # Framework objects can contain callbacks or connection configuration.
+        if isinstance(value, dict):
+            return {str(k): safe(v) for k, v in value.items()}
+        if isinstance(value, (tuple, list)):
+            return [safe(v) for v in value]
+        if value is None or isinstance(value, (str, int, float, bool)):
+            return value
+        return "<" + type(value).__name__ + ">"
+
     def summary(node):
         return dict(
+            id=str(node.id),
+            trace_id=str(node.trace_id),
+            parent_run_id=str(node.parent_run_id) if node.parent_run_id else None,
+            inputs=safe(node.inputs),
+            outputs=safe(node.outputs),
             name=node.name,
             run_type=node.run_type,
             start=node.start_time.isoformat(),
@@ -96,7 +112,8 @@ def local():
     assert len(runs) == 2 and not runs[0].error and runs[1].error
     for node, name in zip(runs, ["success", "failure"]):
         obj = summary(node)
-        obj.update(inputs=node.inputs, outputs=node.outputs)
+        assert obj["trace_id"] == obj["id"]
+        assert obj["end"] is not None
         Path("evidence", name + ".json").write_text(
             json.dumps(obj, ensure_ascii=False, indent=2, default=str), encoding="utf8"
         )
