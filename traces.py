@@ -7,7 +7,7 @@ import uuid
 
 from langchain_core.tracers.langchain import wait_for_all_tracers
 from langsmith import Client, tracing_context
-from langsmith.utils import LangSmithNotFoundError
+from langsmith.utils import LangSmithError, LangSmithNotFoundError
 
 from agent import run
 
@@ -40,13 +40,34 @@ def pair(on_end=None):
 
 
 def publish():
+    workspace = os.getenv("LANGSMITH_WORKSPACE_ID", "").strip()
+    if workspace:
+        try:
+            workspace = str(uuid.UUID(workspace))
+        except ValueError:
+            raise SystemExit("Invalid workspace ID. Use the UUID from Settings > General.") from None
     token = (
         os.getenv("LANGSMITH_API_KEY")
         or getpass.getpass("LangSmith API key (hidden, never saved): ").strip()
     )
     if not token:
         raise SystemExit("No key provided")
-    client = Client(api_key=token)
+    try:
+        client = Client(api_key=token, workspace_id=workspace or None)
+        upload(client)
+    except LangSmithError as exc:
+        if "403" in str(exc) or "401" in str(exc):
+            raise SystemExit(
+                "LangSmith denied access. Check the region, workspace ID and personal "
+                "token permissions. Tracing Only keys cannot read runs. "
+                "If only sharing failed, check RepairDesk before retrying."
+            ) from None
+        raise SystemExit(f"LangSmith request failed ({type(exc).__name__}). Check RepairDesk.") from None
+
+
+def upload(client):
+    print("Using LangSmith endpoint", client.api_url)
+    print("The next validation error is intentional for the failed trace.")
     with tracing_context(enabled=True, project_name="RepairDesk", client=client):
         ids = pair()
     wait_for_all_tracers()
